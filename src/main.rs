@@ -55,3 +55,31 @@ fn main() {
         other => { eprintln!("sigmaos-owe: unknown command: {other}"); usage(); }
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn which_finds_system_binary() {
+        // Arrange / Act
+        let found = which("sh");
+        // Assert
+        assert!(found.is_some());
+    }
+
+    #[test]
+    fn which_returns_none_for_missing_binary() {
+        // Arrange / Act
+        let found = which("definitely-not-a-real-binary-xyz");
+        // Assert
+        assert!(found.is_none());
+    }
+
+    #[test]
+    fn candidates_list_is_nonempty() {
+        // Arrange / Act / Assert
+        assert!(!CANDIDATES.is_empty());
+        assert!(CANDIDATES.iter().all(|c| !c.is_empty()));
+    }
+}
