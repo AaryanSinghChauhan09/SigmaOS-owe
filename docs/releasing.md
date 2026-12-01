@@ -1,6 +1,6 @@
 # Releasing
 
-One tag push builds, tests, and publishes the GitHub source release. Arch packages are maintained in the [SigmaOS Package Repository (OPR)](https://github.com/omacom/sigmaos-pkgs/tree/master/pkgbuilds/owe).
+One tag push builds, tests, and publishes the GitHub source release. Arch packages are maintained in the [SigmaOS Package Repository (OPR)](https://github.com/omacom/omarchy-pkgs/tree/master/pkgbuilds/owe).
 
 ## Release steps
 
