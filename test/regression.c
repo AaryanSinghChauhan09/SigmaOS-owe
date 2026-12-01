@@ -221,7 +221,7 @@ static void test_display_state(void) {
 
 static void test_symlink(void) {
     char input[PATH_MAX], resolved[PATH_MAX];
-    directory("omarchy/current");
+    directory("sigmaos/current");
     put("file\"\\\n.png", "image");
     path_for(input, sizeof(input), "file\"\\\n.png");
     CHECK(owed_watch_set_current(input) == 0);
@@ -232,7 +232,7 @@ static void test_symlink(void) {
     CHECK(strcmp(input, resolved) == 0);
     CHECK(owed_watch_set_current(root) < 0);
     char link[PATH_MAX];
-    CHECK(owe_omarchy_background_link(link, sizeof(link)) == 0);
+    CHECK(owe_sigmaos_background_link(link, sizeof(link)) == 0);
     CHECK(unlink(link) == 0);
     CHECK(symlink("../../missing.png", link) == 0);
     CHECK(owed_watch_resolve_current(resolved, sizeof(resolved)) < 0);

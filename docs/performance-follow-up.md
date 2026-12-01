@@ -9,7 +9,7 @@ Related documents:
 
 - [Performance budgets and benchmark method](benchmarks.md)
 - [Renderer and daemon architecture](architecture.md)
-- [Omarchy integration contracts](theme-contract.md)
+- [SigmaOS integration contracts](theme-contract.md)
 
 ## Review fixes, 2026-09-22
 
@@ -333,7 +333,7 @@ Reference: `bench/bench.py`.
 Measure battery power or energy directly under controlled conditions.
 Low CPU usage alone does not establish low power consumption.
 
-For the comparison with the Omarchy shell, use the same source, output configuration, and system state.
+For the comparison with the SigmaOS shell, use the same source, output configuration, and system state.
 Keep only the tested background renderer active during each comparison sample.
 
 ## Performance follow-up work
@@ -411,7 +411,7 @@ GIF and poster caches have no size limit or eviction policy.
 - [x] Add cache size reporting and cleanup controls.
 - [x] Define a cache budget and eviction policy.
 
-References: `packaging/install.sh:23`, [OPR's OWE PKGBUILD](https://github.com/omacom/omarchy-pkgs/blob/master/pkgbuilds/owe/PKGBUILD), `systemd/owed.service:8`, `src/daemon/transcode.c`.
+References: `packaging/install.sh:23`, [OPR's OWE PKGBUILD](https://github.com/omacom/sigmaos-pkgs/blob/master/pkgbuilds/owe/PKGBUILD), `systemd/owed.service:8`, `src/daemon/transcode.c`.
 
 ## Verification commands
 

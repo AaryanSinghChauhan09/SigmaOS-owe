@@ -178,15 +178,15 @@ def main():
         run_dir = root / "run"
         run_dir.mkdir(mode=0o700)
         state = root / "state"
-        (state / "omarchy/current").mkdir(parents=True)
+        (state / "sigmaos/current").mkdir(parents=True)
         shim = root / "shim"
         shim.mkdir()
-        # owed hands the background layer to omarchy-shell. The session has none.
-        (shim / "omarchy-shell").write_text("#!/bin/sh\nexit 0\n")
-        (shim / "omarchy-shell").chmod(0o755)
+        # owed hands the background layer to sigmaos-shell. The session has none.
+        (shim / "sigmaos-shell").write_text("#!/bin/sh\nexit 0\n")
+        (shim / "sigmaos-shell").chmod(0o755)
 
         orange, blue = make_media(root)
-        (state / "omarchy/current/background").symlink_to(orange)
+        (state / "sigmaos/current/background").symlink_to(orange)
 
         sway, display = start_sway(root, run_dir, args.gpu)
         env = os.environ.copy()

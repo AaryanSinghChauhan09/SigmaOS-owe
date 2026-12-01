@@ -155,7 +155,7 @@ override bypasses the automatic rules, but never manual pause, sleep or DPMS.
 
 ## Daemon
 
-`owed` watches `~/.local/state/omarchy/current/` with `inotify` and
+`owed` watches `~/.local/state/sigmaos/current/` with `inotify` and
 resolves `background` with `readlink -f`. It watches the directory
 because `ln -nsf` swaps the entry atomically.
 

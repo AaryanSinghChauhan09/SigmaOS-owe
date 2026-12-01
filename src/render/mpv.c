@@ -123,7 +123,7 @@ static const char *default_hwdec(const char *vendor, const char *renderer) {
     return "auto-safe";
 }
 
-/* Omarchy's NVIDIA setup sets LIBVA_DRIVER_NAME=nvidia for the session. When
+/* SigmaOS's NVIDIA setup sets LIBVA_DRIVER_NAME=nvidia for the session. When
  * GL renders on the Intel or AMD GPU of a hybrid laptop, that name sends
  * VA-API to the NVIDIA GPU. Without it, libva loads the driver of the GPU
  * that renders. */

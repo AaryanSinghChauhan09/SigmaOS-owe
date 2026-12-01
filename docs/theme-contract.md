@@ -1,18 +1,18 @@
 # Theme contract
 
-`owe` joins the Omarchy theme switch through supported contracts only.
-It adds no Omarchy-side hooks and edits no packaged file.
+`owe` joins the SigmaOS theme switch through supported contracts only.
+It adds no SigmaOS-side hooks and edits no packaged file.
 
 ## Contracts used
 
-- Symlink: `~/.local/state/omarchy/current/background`. `owe set` updates this entry atomically after file validation. `owed` watches
+- Symlink: `~/.local/state/sigmaos/current/background`. `owe set` updates this entry atomically after file validation. `owed` watches
   it with `inotify`. This single path covers `theme bg set`,
   `theme bg next`, `theme set`, headless mode, and skip-background mode.
 - Hook: `theme-set.d/10-owe-sync` installed through
-  `omarchy hook install theme-set`. It receives the theme slug in `$1`
+  `sigmaos hook install theme-set`. It receives the theme slug in `$1`
   and sends `{"cmd":"refresh"}` to the daemon. It does no heavy work.
-- Shell config: `owed` controls `omarchy.background` in `shell.json` at
-  runtime through `omarchy-shell shell setPluginEnabled`. It disables the
+- Shell config: `owed` controls `sigmaos.background` in `shell.json` at
+  runtime through `sigmaos-shell shell setPluginEnabled`. It disables the
   plugin while a video or GIF plays, and enables it while a still shows.
   The renderer handles battery posters and still fallback if the shell is unavailable.
 - Lock screen: a consumer can import `Owe.LockFeed` to show the daemon's
@@ -46,6 +46,6 @@ A renderer load reply acknowledges the request. It does not guarantee successful
 
 ## Drift checks
 
-Re-run `test/contract.sh` after each `omarchy update`. It asserts the
+Re-run `test/contract.sh` after each `sigmaos update`. It asserts the
 symlink path, both sockets, both status replies, and the
 `owe-background` layer.

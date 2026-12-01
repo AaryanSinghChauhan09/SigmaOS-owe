@@ -3,7 +3,7 @@
 set -euo pipefail
 
 PREFIX="${HOME}/.local"
-SHELL_JSON="${HOME}/.config/omarchy/shell.json"
+SHELL_JSON="${HOME}/.config/sigmaos/shell.json"
 
 echo "==> stop owed.service"
 systemctl --user disable --now owed.service 2>/dev/null || true
@@ -20,20 +20,20 @@ try:
 except FileNotFoundError:
     sys.exit(0)
 disabled = data.get("disabledPlugins", [])
-if "omarchy.background" in disabled:
-    disabled.remove("omarchy.background")
+if "sigmaos.background" in disabled:
+    disabled.remove("sigmaos.background")
     data["disabledPlugins"] = disabled
     fd, temporary = tempfile.mkstemp(dir=os.path.dirname(path), prefix=".owe-uninstall-")
     with os.fdopen(fd, "w") as f:
         json.dump(data, f, indent=2)
         f.write("\n")
     os.replace(temporary, path)
-print("    omarchy.background re-enabled")
+print("    sigmaos.background re-enabled")
 EOF
-omarchy restart shell 2>/dev/null || true
+sigmaos restart shell 2>/dev/null || true
 
 echo "==> remove theme-set hook"
-rm -f "${HOME}/.config/omarchy/hooks/theme-set.d/10-owe-sync"
+rm -f "${HOME}/.config/sigmaos/hooks/theme-set.d/10-owe-sync"
 
 echo "==> remove binaries"
 rm -f "${PREFIX}/bin/owe" "${PREFIX}/bin/owed" "${PREFIX}/bin/owe-render" "${PREFIX}/bin/owe-idle"

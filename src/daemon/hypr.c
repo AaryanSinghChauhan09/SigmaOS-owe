@@ -166,7 +166,7 @@ static void recompute(struct owed_hypr *h) {
             bool powered = !dpms || (yyjson_is_bool(dpms) ? yyjson_get_bool(dpms) : yyjson_get_int(dpms) != 0);
             if (!yyjson_get_bool(yyjson_obj_get(m, "disabled")) && powered) lit++;
             /* A held ext-session-lock is one reason a monitor cannot go
-             * solitary. Omarchy's lock never tells logind, so this is the
+             * solitary. SigmaOS's lock never tells logind, so this is the
              * lock state OWE can see. */
             if (yyjson_is_arr(blockers)) {
                 size_t bi, bn;
@@ -197,7 +197,7 @@ void owed_hypr_refresh_monitors(struct owed_hypr *h) {
     if (h && request(h, "monitors", &h->monitors, false) == 0) recompute(h);
 }
 
-/* Omarchy turns animations off, by its toggle or on a session that renders
+/* SigmaOS turns animations off, by its toggle or on a session that renders
  * on the CPU, through Hyprland's own option. */
 static void refresh_animations(struct owed_hypr *h) {
     char *json = NULL;

@@ -1,7 +1,7 @@
 """A shell call that times out can still run once the busy shell gets to it.
 
 The stub shell below applies every call, but while it is busy it reports
-"not responding" as omarchy-shell does when its IPC timeout expires. An intro
+"not responding" as sigmaos-shell does when its IPC timeout expires. An intro
 started over a still then fails its handoff, yet the shell's background has
 been switched off. Once the shell answers again, owed must hand the still back
 to it instead of leaving the desktop without a background.
@@ -27,10 +27,10 @@ echo "$*" >>"$XDG_RUNTIME_DIR/shell.log"
 echo '{"cmd":"shell"}' >>"$XDG_RUNTIME_DIR/commands.jsonl"
 busy=0; [[ -e $XDG_RUNTIME_DIR/busy ]] && busy=1
 case "$*" in
-  "background setSuspended true"|"shell setPluginEnabled omarchy.background false") echo off >"$XDG_RUNTIME_DIR/bg-state" ;;
-  "background setSuspended false"|"shell setPluginEnabled omarchy.background true") (( busy )) || echo on >"$XDG_RUNTIME_DIR/bg-state" ;;
+  "background setSuspended true"|"shell setPluginEnabled sigmaos.background false") echo off >"$XDG_RUNTIME_DIR/bg-state" ;;
+  "background setSuspended false"|"shell setPluginEnabled sigmaos.background true") (( busy )) || echo on >"$XDG_RUNTIME_DIR/bg-state" ;;
 esac
-if (( busy )); then echo 'omarchy-shell is not responding' >&2; exit 1; fi
+if (( busy )); then echo 'sigmaos-shell is not responding' >&2; exit 1; fi
 exit 0
 """
 
@@ -58,20 +58,20 @@ with tempfile.TemporaryDirectory(prefix='owe-busy-') as directory:
     shutil.copy2(owed, root / 'owed')
     (root / 'owe-render').write_text(MOCK)
     (root / 'owe-render').chmod(0o755)
-    current = root / 'omarchy/current'
+    current = root / 'sigmaos/current'
     current.mkdir(parents=True)
     for name in ('still.png', 'intro.mp4'):
         (root / name).write_bytes(b'clip')
     (current / 'background').symlink_to(root / 'still.png')
     (root / 'bin').mkdir()
-    (root / 'bin/omarchy-shell').write_text(SHELL)
-    (root / 'bin/omarchy-shell').chmod(0o755)
+    (root / 'bin/sigmaos-shell').write_text(SHELL)
+    (root / 'bin/sigmaos-shell').chmod(0o755)
     env = os.environ.copy()
     env.update(XDG_RUNTIME_DIR=str(root), XDG_STATE_HOME=str(root), XDG_CONFIG_HOME=str(root), XDG_CACHE_HOME=str(root),
                DBUS_SYSTEM_BUS_ADDRESS=f'unix:path={root}/no-system-bus', OWE_DRM_DPMS='0',
                PATH=str(root / 'bin') + ':' + env['PATH'])
     env.pop('HYPRLAND_INSTANCE_SIGNATURE', None)
-    env.pop('OMARCHY_PATH', None)
+    env.pop('SIGMAOS_PATH', None)
     sock = root / 'owe/owed.sock'
     state = root / 'bg-state'
 

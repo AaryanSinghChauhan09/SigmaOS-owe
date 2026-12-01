@@ -1252,7 +1252,7 @@ void owed_app_apply_policy(void) {
         return;
     }
     /* OWE owns video and GIF backgrounds only. A still background belongs to
-     * Omarchy's shell, so the renderer never starts for one. */
+     * SigmaOS's shell, so the renderer never starts for one. */
     shell_engine = strcmp(app->source_kind, "still") == 0;
     if (shell_engine) {
         cancel_handoff("the background is a still again");

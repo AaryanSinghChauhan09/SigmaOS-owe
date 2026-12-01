@@ -1,5 +1,5 @@
 #!/bin/bash
-# owe install script. Builds with meson, installs to ~/.local, wires Omarchy hooks.
+# owe install script. Builds with meson, installs to ~/.local, wires SigmaOS hooks.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -12,8 +12,8 @@ done
 if ((${#missing[@]})); then
   printf 'missing: %s\n' "${missing[@]}" >&2
   printf '%s\n' \
-    'On Omarchy, install the prerequisites with:' \
-    '  omarchy pkg add meson ninja gcc pkgconf wayland wayland-protocols libglvnd libepoxy mpv ffmpeg systemd-libs socat python cmake qt6-declarative' >&2
+    'On SigmaOS, install the prerequisites with:' \
+    '  sigmaos pkg add meson ninja gcc pkgconf wayland wayland-protocols libglvnd libepoxy mpv ffmpeg systemd-libs socat python cmake qt6-declarative' >&2
   exit 1
 fi
 
@@ -21,7 +21,7 @@ if ! pkg-config --print-errors --exists wayland-client wayland-egl egl glesv2 gl
     'mpv >= 0.35' libavformat libavcodec libavutil libswscale libsystemd Qt6Quick Qt6Test; then
   printf '%s\n' \
     'Install the required libraries:' \
-    '  omarchy pkg add wayland libglvnd libepoxy mpv ffmpeg systemd-libs qt6-declarative' >&2
+    '  sigmaos pkg add wayland libglvnd libepoxy mpv ffmpeg systemd-libs qt6-declarative' >&2
   exit 1
 fi
 
@@ -60,10 +60,10 @@ install -Dm644 "${ROOT}/systemd/owed.service" "${HOME}/.config/systemd/user/owed
 systemctl --user daemon-reload
 
 echo "==> install theme-set hook"
-if command -v omarchy >/dev/null 2>&1; then
-  omarchy hook install theme-set "${ROOT}/hooks/theme-set.d/10-owe-sync" || true
+if command -v sigmaos >/dev/null 2>&1; then
+  sigmaos hook install theme-set "${ROOT}/hooks/theme-set.d/10-owe-sync" || true
 else
-  echo "    omarchy CLI not found, skip hook install"
+  echo "    sigmaos CLI not found, skip hook install"
 fi
 
 echo "==> shell background plugin is managed by owed at runtime"
