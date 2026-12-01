@@ -5,7 +5,10 @@ Machine-readable rules for AI agents working in this repository.
 ## Build & Test
 
 ```sh
-cargo build\ncargo test\ncargo clippy -- -D warnings\ncargo fmt --check
+cargo build
+cargo test
+cargo clippy -- -D warnings
+cargo fmt --check
 ```
 
 ## Rules
