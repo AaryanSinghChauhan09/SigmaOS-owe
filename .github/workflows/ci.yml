@@ -16,7 +16,7 @@ jobs:
           pacman -Syu --noconfirm --needed base-devel meson ninja gcc pkgconf \
             wayland wayland-protocols libglvnd libepoxy mpv ffmpeg \
             systemd-libs socat python git cmake qt6-declarative
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
       - name: Build
         run: |
           meson setup build --buildtype=release
@@ -32,7 +32,7 @@ jobs:
   arm64:
     runs-on: ubuntu-24.04-arm
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
       - name: Build, test and play video on arm64
         run: test/e2e/run.sh linux/arm64
         env:
