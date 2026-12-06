@@ -1,6 +1,6 @@
 # Releasing
 
-One tag push builds, tests, and publishes the GitHub source release. Arch packages are maintained in the [SigmaOS Package Repository (OPR)](https://github.com/omacom/omarchy-pkgs/tree/master/pkgbuilds/owe).
+One tag push builds, tests, and publishes the GitHub source release. Arch packages are maintained in the [SigmaOS Package Repository (SigmaOS-pkgs)](https://github.com/AaryanSinghChauhan09/SigmaOS-pkgs/tree/master/pkgbuilds/owe).
 
 ## Release steps
 
@@ -14,7 +14,7 @@ One tag push builds, tests, and publishes the GitHub source release. Arch packag
    ```
 
 4. The release workflow builds and tests on Arch, checks that the tag matches `meson.build`, and runs `meson dist` to attach the source archive and `SHA256SUMS` to the GitHub release.
-5. OPR watches GitHub releases for version and checksum updates. Review and merge the OWE package update there; changes to dependencies, build steps, or installed files belong in its PKGBUILD. OPR builds, signs, and publishes the packages.
+5. SigmaOS-pkgs watches GitHub releases for version and checksum updates. Review and merge the OWE package update there; changes to dependencies, build steps, or installed files belong in its PKGBUILD. SigmaOS-pkgs builds, signs, and publishes the packages.
 
 To run the flow without a tag, dispatch it with the version:
 
@@ -26,7 +26,7 @@ The workflow creates the tag at the current `main` commit. Both paths require th
 
 ## Dependencies
 
-OPR's PKGBUILD declares three dependency groups:
+SigmaOS-pkgs's PKGBUILD declares three dependency groups:
 
 - `depends` contains `mpv`, `ffmpeg`, `wayland`, `libglvnd`, `libepoxy`, `systemd-libs`, `socat`, and `qt6-declarative`. `mpv` supplies Mesa and the VAAPI libraries as dependencies.
 - `makedepends` contains `meson`, `ninja`, `gcc`, `pkgconf`, `wayland-protocols`, and `cmake`.
@@ -41,4 +41,4 @@ for b in owe owed owe-render; do readelf -d "$b" | awk '/NEEDED/ {print $NF}'; d
 
 ## Rollback
 
-To correct a bad release, publish a new version or update OPR's package with a new `pkgrel`.
+To correct a bad release, publish a new version or update SigmaOS-pkgs's package with a new `pkgrel`.
