@@ -4,6 +4,7 @@ name = "sigmaos-owe"
 version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
+description = "Opportunistic Wireless Encryption (OWE) protocol component for SigmaOS"
 
 [dependencies]
 clap = { version = "4.5", features = ["derive"] }
