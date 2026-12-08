@@ -12,6 +12,8 @@ on:
 
 permissions:
   contents: write
+  id-token: write
+  attestations: write
 
 jobs:
   build:
@@ -59,6 +61,12 @@ jobs:
           cp build/meson-dist/*.tar.xz dist/
           sha256sum dist/*.tar.xz > dist/SHA256SUMS
           echo "version=${{ steps.version.outputs.version }}" > dist/release.env
+      - name: Attest build provenance
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: |
+            dist/*.tar.xz
+            dist/SHA256SUMS
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: dist
