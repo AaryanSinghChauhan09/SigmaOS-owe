@@ -1,6 +1,6 @@
 ---
 name: sigmaos-owe-maintenance
-description: Maintain SigmaOS-owe (sigmaos): Maintain SigmaOS-owe implementation, tests, security, and SigmaOS fleet parity.
+description: "Maintain SigmaOS-owe (sigmaos): Maintain SigmaOS-owe implementation, tests, security, and SigmaOS fleet parity."
 ---
 
 # SigmaOS-owe Maintenance & Parity Skill
