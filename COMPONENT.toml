@@ -1,5 +1,6 @@
 [component]
 name = "owe"
+description = "> Forked from SigmaOS/owe (MIT). See `SIGMAOS_FORK.md`"
 id = "sigmaos-owe"
 kind = "component"
 license = "GPL-3.0-or-later"
