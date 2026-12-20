@@ -1,6 +1,6 @@
 # SigmaOS-owe
 
-SigmaOS -owe component.
+> Forked from SigmaOS/owe (MIT). See `SIGMAOS_FORK.md`.
 
 ## Overview
 
