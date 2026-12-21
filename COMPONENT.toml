@@ -1,6 +1,6 @@
 [component]
 name = "owe"
-description = "SigmaOS-owe — Multimedia component for SigmaOS."
+description = "OWE (Opportunistic Wireless Encryption, 802.11w) protocol implementation for SigmaOS"
 id = "sigmaos-owe"
 kind = "component"
 license = "GPL-3.0-or-later"
