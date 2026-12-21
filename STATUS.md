@@ -4,7 +4,7 @@
 
 ## 1. Current Working Status
 
-- **Description:** SigmaOS -owe component
+- **Description:** Animated desktop wallpaper player for Hyprland - mpv-rendered video, GIF, and still-image backgrounds with daemon/renderer split
 - **Working State:** **Implemented & Tested**
 - **Component Metadata:** Name `owe` · Version `0.1.0` · Kind `component` · Category `sigmaos`
 - **Declared Maturity:** `Unspecified` | **Active Registry (`COMPONENTS-ACTIVE.toml`):** No
