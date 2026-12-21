@@ -1,7 +1,5 @@
 # SigmaOS-owe
 
-> Forked from SigmaOS/owe (MIT). See `SIGMAOS_FORK.md`.
-
 ## Overview
 
 `SigmaOS-owe` is a SigmaOS component repository. It follows the fleet-wide
