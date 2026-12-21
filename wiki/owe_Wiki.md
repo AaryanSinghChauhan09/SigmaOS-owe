@@ -1,6 +1,6 @@
 # SigmaOS-owe Component Wiki
 
-SigmaOS SigmaOS-owe component
+Animated desktop wallpaper player for Hyprland - mpv-rendered video, GIF, and still-image backgrounds with daemon/renderer split
 
 ## Overview
 
