@@ -7,12 +7,12 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 ## Current working status
 
 - **Component:** SigmaOS-owe
-- **Description:** OWE (Opportunistic Wireless Encryption, 802.11w) protocol implementation for SigmaOS
+- **Description:** Animated desktop wallpaper player for Hyprland - mpv-rendered video, GIF, and still-image backgrounds with daemon/renderer split
 - **Implementation:** Rust — 1 source file(s), ~111 LOC + 11 shell script(s), ~540 LOC
 - **Language:** rust · **Maturity:** implemented
 - **Tests:** no `tests/` dir · **CI workflows:** 2
-- **Last commit:** docs: refresh STATUS.md what's-next + skill maturity + generated snapshots (2026-12-21)
-- **Working tree:** 1 uncommitted change(s)
+- **Last commit:** docs: correct component identity - animated wallpaper player, not OWE protocol (2026-12-21)
+- **Working tree:** 3 uncommitted change(s)
 
 ## Connection status
 
