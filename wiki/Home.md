@@ -2,7 +2,7 @@
 
 ## Overview
 
-`SigmaOS-owe` is a SigmaOS component repository. It follows the fleet-wide
+`SigmaOS-owe` — Animated desktop wallpaper player for Hyprland - mpv-rendered video, GIF, and still-image backgrounds with daemon/renderer split. It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, AAA-tested code, and SigmaOS identity only.
 
