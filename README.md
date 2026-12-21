@@ -410,7 +410,7 @@ meson setup build-sanitize -Db_sanitize=address,undefined -Db_lundef=false -Dwer
 meson test -C build-sanitize --print-errorlogs
 ```
 
-`test/owe-live-test` requires a running test daemon and a video wallpaper.
+`test/live.c` (built as `owe-live-test`) requires a running test daemon and a video wallpaper.
 To check live playback and IPC, run `build/test/owe-live-test`.
 
 To build and test on arm64 and play video end to end, run:
