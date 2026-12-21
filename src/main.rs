@@ -1,5 +1,5 @@
 #![forbid(unsafe_code)]
-//! sigmaos-owe — OWE protocol for SigmaOS.
+//! sigmaos-owe — launcher shim for the owe animated-wallpaper tool.
 
 use std::env;
 use std::path::PathBuf;

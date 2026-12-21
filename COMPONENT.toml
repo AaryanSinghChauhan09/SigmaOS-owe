@@ -1,6 +1,6 @@
 [component]
 name = "owe"
-description = "OWE (Opportunistic Wireless Encryption, 802.11w) protocol implementation for SigmaOS"
+description = "Animated desktop wallpaper player for Hyprland - mpv-rendered video, GIF, and still-image backgrounds with daemon/renderer split"
 id = "sigmaos-owe"
 kind = "component"
 license = "GPL-3.0-or-later"
