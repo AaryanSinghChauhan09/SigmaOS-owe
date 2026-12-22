@@ -6,7 +6,7 @@ Animated desktop wallpaper player for Hyprland - mpv-rendered video, GIF, and st
 
 SigmaOS-owe is a SigmaOS component. **Kind:** component · **Category:** sigmaos
 
-**Provides:** (none declared)
+**Provides:** `sigmaos-owe`
 
 **Depends on:** (none)
 
