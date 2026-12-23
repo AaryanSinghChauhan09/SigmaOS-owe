@@ -1,5 +1,5 @@
 [component]
-name = "owe"
+name = "SigmaOS-owe"
 description = "Animated desktop wallpaper player for Hyprland - mpv-rendered video, GIF, and still-image backgrounds with daemon/renderer split"
 id = "sigmaos-owe"
 kind = "component"
